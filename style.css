@@ -165,7 +165,7 @@
              background-color: rgba(10, 115, 207, 0.737);
              border: 1px solid;
               box-shadow: 2px 2px 4px rgb(208, 206, 206);
-             border-radius: 50px;
+             border-radius: 25px;
              padding: 10px;
              z-index: 2;
 
@@ -214,11 +214,12 @@
 .serviceCard{border:  1px solid green;
              border-radius: 15px;
              background-color: rgba(109, 128, 0, 0.659);
-             width:300px
+             width:350px;
+             height:500px
 }
 
 .serviceCard img {width:300px;
-                 height:300px;
+                 height:250px;
                  border-radius: 15px;
                  transform: scale(0.9);
                  transition: 1s;
@@ -232,7 +233,7 @@
 }
 .serviceCard p {text-align: center;
                 font-family:Arial, Helvetica, sans-serif;
-                line-height: 30px;
+                line-height: 20px;
                
                 padding: 10px;
                 text-align: left;
@@ -242,10 +243,10 @@
                 color: aliceblue;
 
 }
-.serviceCard{display: block;
+/*.serviceCard{display: block;
              margin:auto
 
-}
+}*/
 
 /*code for before the user sees the section*/
 .serviceCard{opacity: 0;
@@ -261,8 +262,8 @@
 
 .ServicesParent {flex-wrap: wrap;
                  display: flex;
-                  gap:30px;
-                 justify-self: center;
+                  gap:70px;
+                 justify-content: center;
                  padding-top: 30px;
                  padding-bottom: 70px; 
                         

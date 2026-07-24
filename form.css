@@ -6,28 +6,31 @@ form{justify-self: center;
      padding: 40px;
      background-color: rgba(255, 166, 0, 0.536);
      border-radius: 10px;
-      width:70%
+    width:min(300px,50%);
 
 }
 form h1{font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
         text-align: center;
         color:white;
         text-shadow: 1px 2px 2px black;
+        font-size:min(320px,25px);
 }
 form img{width:300px;
          margin-bottom: -50px;
          margin-top: -50px;
+         width:min(300px,100%);
 
 }
 form input{display: block;
            border-radius: 5px;
-           width:100%;
+           width:300px;
            height:30px;
            border-top: none;
            border-left:none;
            border-right: none;
            border-bottom: 2px solid;
            background-color: rgba(255, 166, 0, 0.536);
+           width:min(300px,100%);
 }
 
 form label {font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
