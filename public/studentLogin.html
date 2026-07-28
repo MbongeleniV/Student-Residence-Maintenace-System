@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    
+    <form action="/studentLogin" method="POST">
+        <img src="resources/studentresReportingSystemLogo.png">
+        <h1>Student Login Page</h1>
+        
+        <label>Student Number</label>
+        <input type="number" name="StudentNumber" required><br>
+        <label>Password</label>
+        <input type="password" name="Password" required minlength="6"><br>
+
+        <div class="loginQuestion">
+        <a href="studentLogin.html"><button>Login</button></a>
+        </div>
+
+    </form>
+    
+    
+</body>
+</html>
