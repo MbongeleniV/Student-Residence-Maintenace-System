@@ -1,10 +1,20 @@
 const express=require("express");
 const bcrypt=require("bcryptjs");
+const rateLimit=require("express-rate-limit");
+
 const db=require("../db");
 
+const signupLimiter= rateLimit({
+windowMs:5 * 60 * 1000,//5 minutes
+max:5,
+message:{success:false,
+         message:"Too many signup attempts. please try again in 5 minutes"
+
+}
+});
 const router=express.Router();
 
-router.post("/studentSignUp",async(req,res)=>{//router for studentSignup
+router.post("/studentSignUp", signupLimiter , async(req,res)=>{//router for studentSignup
 console.log(req.body);
 const {Name,Surname,Gender,Email,StudentNumber,Password}=req.body;
 const hashedPassword=await bcrypt.hash(Password,10);
@@ -12,14 +22,22 @@ const sql="INSERT INTO students (Name,Surname,Gender,Email,StudentNumber,Passwor
 db.query(sql,[Name,Surname,Gender,Email,StudentNumber,hashedPassword],(err,result)=>{
 
      if(err){
-       res.send("couldnt create an account");
+      // res.send("couldnt create an account");
+       return res.json({
+        success: false,
+        message: "Couldn't create an account."
+    });
      }
      else{
-        res.send("account created succesfully");
+        //res.send("account created succesfully");
+        res.json({
+    success: true,
+    message: "Account created successfully."
+});
      }
 })
 
-})
+});
 
 router.post("/studentLogin",(req,res)=>{//router for Student login
     console.log(req.body);
@@ -38,6 +56,7 @@ router.post("/studentLogin",(req,res)=>{//router for Student login
      if(!isMatch)return res.send("Incorect Password");
      else{
         res.send("Login succesfull")
+    
      }
       
      req.session.user=user;
@@ -64,7 +83,7 @@ router.post("/adminLogin",(req,res)=>{//route for admin login
 const {StaffNumber,Password}=req.body;
 const sql="SELECT * FROM admins WHERE StaffNumber=?";
 db.query(sql[StaffNumber,Password] ,async(err,result)=>{
-    if(err)return res.send("Errror: "+err);
+    if(err)return res.send("Error: "+err);
     if(result.length==0){
         return res.send("User not found");
     }
@@ -101,13 +120,13 @@ router.post("/maintenanceLogin",(req,res)=>{
         if(result.length==0){
             return("user not found")
         }
-        const mantainaceTeamMember=result[0];
+        const mantainanceTeamMember=result[0];
         const isMatch=await bcrypt.compare(Password,user.Password);
 
         if(!isMatch){
             return res.send("incoreect password");
         }
-        req.session.mantainaceTeamMember=mantainaceTeamMember;
+        req.session.mantainanceTeamMember=mantainanceTeamMember;
 
     })
 });

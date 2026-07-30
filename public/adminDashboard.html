@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="adminDashboard.css">
+    <link rel="icon" href="resources/studentresReportingSystemLogo.png">
+</head>
+<body>
+    
+   <div class="stick">
+<div class="navContainer">
+
+<div class="logo">
+<a href="index.html"><img src="resources/studentresReportingSystemLogo.png"></a>
+
+</div>
+
+<div class="logoText">
+<!--<h1> Admin Dashboard</h1>-->
+
+</div>
+
+
+<nav class="navbar " id="navbar"> 
+<ul>
+
+    
+<li><a href="index.html">Home</a></li> 
+
+
+
+</ul>
+</nav> 
+
+</div>
+</div> 
+<div class="logoText">
+<h1>Admin Dashboard</h1>
+</div>
+
+
+
+
+<div class="aboutContainer" id="aboutPage"><!--About page id-->
+
+    <div>
+          <img src="resources/blank-profile-picture-973460_1280.png">
+           <!--<img  src="${user.1780948012457-9}">-->
+        
+    </div>
+
+    <div class="aboutContent">
+        <div class="head">
+
+</div>
+    <h2> Welcome <span id="adminName">Username</span> </h2> 
+     <p>Admin ID:Admin <span id="adminID"></span></p>
+     <p>Email: <span id="adminEmail"></span></p>
+     <p>As an administrator, you play a vital role in fostering a safe, respectful, and accountable workplace. Approach every report with impartiality, integrity, and professionalism, ensuring that each case is reviewed fairly and without bias. Remember that behind every report is an employee seeking to be heard and understood. By carefully evaluating the facts, maintaining confidentiality, and treating all individuals with respect, you help build trust in the reporting process and contribute to a workplace culture where every voice matters.
+</p>
+   
+    </div>
+</div>
+  
+<div class="imagecollage2">
+
+  <div class="image2">
+
+<div clss="statsHeadings">
+<h2>Total Reports</h2>
+</div>
+
+<h1 id="totalReports">Number Of Reports:</h2>
+
+
+</div>
+
+<div class="image2">
+
+<h2>Submitted</h2>
+
+<h1 id="submittedReports">Number Of Submitted Reports</h1>
+
+</div>
+
+<div class="image2">
+
+<h2>In Progress</h2>
+
+<h1 id="inProgressReports">Number Of In Progress Reports</h1>
+
+</div>
+
+<div class="image2">
+
+<h2>Resolved</h2>
+
+<h1 id="resolvedReports">Number Of Resolved Reports</h1>
+
+</div>
+
+</div>
+
+
+
+<div class="logoText">
+<h1>List of Reports</h1>
+</div>
+
+<div class="tableContainer">
+<table>
+
+  <tr>
+
+<th>Report ID</th>
+<th>Reporter Name</th>
+<th>Gender</th>
+<th>Category</th>
+<th>Date</th>
+<th>Status</th>
+<th>Description</th>
+<th>Action</th>
+<th>View Evidence</th>
+
+  </tr>
+<tbody id="reportTableBody">
+
+</tbody>
+
+</table>
+</div>
+
+<div class="card-container">
+   
+<div class="card">
+    <img src="resources/solid black.jpg">
+    <div class="card-content">
+    <h3>Harassment Categories</h3>
+    <ul>
+     <li>Bullying</li><br>
+     <li>Verbal Abuse</li><br>
+     <li>Sexual Harassment</li><br>
+     <li>Discrimination</li><br>
+     </ul>
+   
+    </div>
+</div>
+
+<!--Second image-->
+<div class="card">
+   <img src="resources/solid black.jpg">
+   <div class="card-content">
+    <h3>Gender Breakdown</h3>
+    <ul>
+        <li>Male:40</li><br>
+        <li>Female:30</li><br>
+        <li>Other:90</li><br>
+
+    </ul>
+    
+    </div>
+
+</div>
+
+</div>
+
+<!--chat--><div id="evidenceModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black; color:white; overflow:auto; padding:20px;">
+
+    <h2>Evidence Files</h2>
+
+    <button onclick="closeEvidence()">Close</button>
+
+    <div id="evidenceContainer"></div>
+
+</div>
+</body>
+</html>
