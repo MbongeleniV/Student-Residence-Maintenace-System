@@ -176,4 +176,82 @@
 
 </div>
 </body>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+fetch("/AdminData")
+.then(response=>{
+
+    if(!response.ok)return status(401).send("unauthorised");
+    
+       return response.json();
+    
+})
+.then(adminData=>{
+
+    document.getElementById("adminName").textContent=adminData.Name;
+    document.getElementById("adminID").textContent=adminData.AdminId;
+    document.getElementById("adminEmail").textContent=adminData.Email;
+
+
+})
+.catch(err=>console.error("Couldn't fetch admindata from the database"));
+
+
+
+});
+
+
+
+
+  /* document.addEventListener("DOMContentLoaded", function(){
+
+fetch("/AdminData")
+.then(response=>{
+
+
+    if(!response.ok){
+        return status(401).send("authorised");
+
+    }
+    return response.json();
+})
+.then(admin=>{
+    document.getElementById("").textContent=admin.;
+    document.getElementById("").textContent=admin.;
+    document.getElementById("").textContent=admin.;
+    document.getElementById("").textContent=admin.;
+    document.getElementById("").textContent=admin.;
+    
+})
+.catch(err=>console.error("cant fetch admin data from the database"));
+
+   });
+
+fetch("/admin/reports")  
+.then(response=>response.json())
+.then(data=>{
+
+const tablebody=document.getElementById("tablebody");
+data.forEach(report=>{
+
+
+    tablebody.innerHTML+=`
+    
+    <tr>
+        <td>${report.ReportId}</td>
+        <td>${report.Name}</td>
+        <td>${report.Surname}</td>
+        <td>${report.IssueDescription}</td>
+           
+    
+    
+    
+    `
+})
+
+
+
+})*/
+</script>
 </html>

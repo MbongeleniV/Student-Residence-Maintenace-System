@@ -43,7 +43,7 @@ router.post("/studentLogin",(req,res)=>{//router for Student login
     console.log(req.body);
     const {StudentNumber,Password}=req.body;
     const sql="SELECT * FROM students WHERE StudentNumber=?";
-    db.query(sql,[StudentNumber,Password], async(err,result)=>{
+    db.query(sql,[StudentNumber], async(err,result)=>{
      if(err){
        return res.send("Error : "+err)
      }
@@ -53,22 +53,22 @@ router.post("/studentLogin",(req,res)=>{//router for Student login
      const user=result[0];
      const isMatch=await bcrypt.compare(Password,user.Password);
 
-     if(!isMatch)return res.send("Incorect Password");
-     else{
-        res.send("Login succesfull")
+     if(!isMatch)return res.send("Incorrect Password");
+     
+        //res.send("Login succesfull")
     
-     }
-      
      req.session.user=user;
+     res.redirect("studentProfile.html");
      
     })
 });
 
 router.post("/adminSignUp", async (req,res)=>{
-const {Name,Surname,Gender,Email,StaffNumber,Password}=res.body;
-const sql="INSERT INTO admins (Name,Surname,Gender,Email,StaffNumber,Password) VALUES(?,?,?,?,?,?,?)";
+const {Name,Surname,Gender,Email,StaffNumber,Password}=req.body;
+console.log(req.body);
+const sql="INSERT INTO admins (Name,Surname,Gender,Email,StaffNumber,Password) VALUES(?,?,?,?,?,?)";
 const hashedPassword=await bcrypt.hash(Password,10);
-db.query(sql,[Name,Surname,Gender,Email,StaffNumber,hashedPasswordPassword], (err,result)=>{
+db.query(sql,[Name,Surname,Gender,Email,StaffNumber,hashedPassword], (err,result)=>{
     if(err){
         return res.send("Error: "+err);
     }
@@ -79,22 +79,27 @@ db.query(sql,[Name,Surname,Gender,Email,StaffNumber,hashedPasswordPassword], (er
 
 });
 
-router.post("/adminLogin",(req,res)=>{//route for admin login
+router.post("/adminLogin", signupLimiter,(req,res)=>{//route for admin login
 const {StaffNumber,Password}=req.body;
+console.log(req.body);
 const sql="SELECT * FROM admins WHERE StaffNumber=?";
-db.query(sql[StaffNumber,Password] ,async(err,result)=>{
+db.query(sql,[StaffNumber,Password] ,async(err,result)=>{
     if(err)return res.send("Error: "+err);
     if(result.length==0){
-        return res.send("User not found");
+        return res.send("User not found")
     }
+    
+      // return res.send("login successfully!!")
+    
     const admin=result[0];
-    const isMatch=await bcrypt.compare(Password,user.Password);
+    const isMatch=await bcrypt.compare(Password,admin.Password);
 
     if(!isMatch)return res.send("incorrect password");
 
     req.session.admin=admin;
+    res.redirect("adminDashboard.html");
 
-})
+});
 
 });
 
@@ -131,12 +136,12 @@ router.post("/maintenanceLogin",(req,res)=>{
     })
 });
 
-router.post("/SubmittReports",async(req,res)=>{//router for submitting residence maintenance reports
+router.post("/SubmitReports",async(req,res)=>{//router for submitting residence maintenance reports
     
-    const {Name,Surname,Email,StudentNumber,IssueDescription}=req.body;
+    const {Name,Surname,Email,StudentNumber,issueDescription}=req.body;
     const studentID=req.session.user.studentID;
-    const sql="INSERT INTO reports (studentID,Name,Surname,Email,StudentNumber,IssueDescription) VALUES(?,?,?,?,?,?)";
-    db.query(sql,[studentID,Name,Surname,Email,StudentNumber,IssueDescription],(err,result)=>{
+    const sql="INSERT INTO reports (studentID,Name,Surname,Email,StudentNumber,issueDescription) VALUES(?,?,?,?,?,?)";
+    db.query(sql,[studentID,Name,Surname,Email,StudentNumber,issueDescription],(err,result)=>{
 
         if(err){
           return res.send("Error: "+err);
@@ -148,33 +153,42 @@ router.post("/SubmittReports",async(req,res)=>{//router for submitting residence
 });
 
 router.get("/StudentData",(req,res)=>{//route for retrieving Stdent data
-    if(!req.session.student){
+    if(!req.session.user){
         return res.status(401).send("Not authorised")
     }
-    const sql="SELECT ";
+    const StudentId=req.session.user.StudentId;
+    const sql="SELECT * from students WHERE StudentId = ? ";
     db.query(sql,[StudentId],(err,result)=>{
         if(err)return res.send("Error: "+err);
-        if(result.length==0)return("User not found")
-            const user=results[0];
-        res(json(user));
+        if(result.length==0)
+        {
+         return res.send("User not found");
+        } 
+            
+            const student=result[0];
+        res.json(student);
     })
-})
+});
 
-router.get("/AdminData",(req,res)=>{
-  if(!req.session.admin){
+router.get("/AdminData",(req,res)=>{//router to fetch the data of the currently logged in Admin
+  if(!req.session.admin){//if the admin is not logged in  this if statement will be executed
     return res.status(401).send("Not Authorised ..login")
   }
-  const sql="SELECT";
-  db.query(sql,[], (err,result)=>{
+  const adminId=req.session.admin.AdminId;
+  const sql="SELECT * from admins WHERE AdminId=?";
+  db.query(sql,[adminId], (err,result)=>{
  if(err){
     return res.send("Error: "+err)
  }
  if(result.length==0)return res.send("user not found");
-  })
-   const user=result[0];
-   res.send(json(user));
 
+ const admin=result[0];
+   res.json(admin);
+  })
+   
 });
+
+
 router.get("/MantenanceTeamMemberData",(req,res)=>{
     const sql="SELECT";
     db.query(sql,[],(err,result)=>{

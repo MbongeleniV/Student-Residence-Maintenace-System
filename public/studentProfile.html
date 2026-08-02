@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>userProfile</title>
+    <link rel="stylesheet" href="studentProfile.css">
+    <link rel="icon" href="images/loogo.png">
+</head>
+<body>
+
+
+   <div class="stick">
+<div class="navContainer">
+
+<div class="logo">
+<a href="index.html"><img src="resources/studentresReportingSystemLogo.png"></a>
+
+</div>
+
+<div class="logoText">
+<!--<h1>Employee dashboard</h1>-->
+
+</div>
+
+
+<nav class="navbar " id="navbar"> 
+<ul>
+  
+<!--<li id="logOutBtn"><a>Logout</a></li>-->
+    <li><a href="index.html">Home</a></li>
+
+    
+</ul>
+</nav> 
+
+</div>
+</div> 
+
+<div class="heading">
+<h1>Student Dashboard</h1>
+</div>
+
+
+<div class="aboutContainer" id="aboutPage"><!--About page id-->
+
+    <div>
+          <img src="resources/blank-profile-picture-973460_1280.png">
+           <!--<img  src="${user.1780948012457-9}">-->
+        
+
+    </div>
+
+    <div class="aboutContent">
+        <div class="head">
+<h1>Welcome <span id="userName">Username</span></h1>
+</div>
+     <p>Student Number: <span id="studentNumber"></span></p>
+     <p>Email: <span id="userEmail"></span></p>
+     
+   
+    </div>
+</div>
+
+<!--This is the beginning of form code-->
+    <form action="/SubmitReports" method="POST" id="menu" hidden>
+        <img src="resources/studentresReportingSystemLogo.png">
+        <h1>Complaint Form</h1>
+        <label>Name</label>
+        <input type="text" name="Name"><br>
+        <label >Surname</label>
+        <input type="text" name="Surname"><br>
+        <label>Email</label>
+        <input type="email" name="Email"><br>
+        <label>Student Number</label>
+        <input type="number" name="StudentNumber"><br>
+        <label>Attachment</label>
+        <input type="file" name="issueProof"><br>
+        <label>Tell us about the issue</label>
+        <textarea rows="5" cols="7" name="issueDescription"></textarea><br>
+
+        <button>Submit</button>
+
+        <div class="loginQuestion">
+           
+        </div>
+
+    </form>
+
+    <!--This is the end of form code-->
+
+    <div class="parent">
+
+        <div class="card">
+         <h2>Report Status</h2>
+         <p>Status: <span id="userReportStatus"> </span></p>
+
+         <button onclick="menu.hidden^=1">Report Issues</button>
+        </div>
+
+         <div class="card">
+            <h2>Report Details</h2>
+            <p>Report ID: <span  id="userReportID"></span></p>
+            <p>MistreatmentType: <span id="userMistreatmentType"></span></p>
+            <p>Date Submitted: <span id="userReportDate"></span></p>
+        </div>
+
+         <div class="card">
+           <h2>Description:</h2>
+           <p id="userDescription">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Neque provident quasi asperiores? Harum quaerat, facere soluta obcaecati tempora corrupti perspiciatis ea dolorum laborum officia? Possimus suscipit culpa nostrum ratione odit!</p>
+        </div>
+
+         <div class="card">
+           <p></p>
+        </div>
+
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded",function(){
+
+fetch("/StudentData")
+.then(response=>{
+    if(!response.ok){
+
+return status(401).send("unathorised");
+    }
+    return response.json();
+})
+.then(studentData=>{
+
+    document.getElementById("userName").textContent=studentData.Name;
+    document.getElementById("userEmail").textContent=studentData.Email;
+    document.getElementById("studentNumber").textContent=studentData.
+    StudentNumber;
+    //document.getElementById("").textContent=studentData.;
+    //document.getElementById("").textContent=studentData.;
+    //document.getElementById("").textContent=studentData.;
+    //document.getElementById("").textContent=studentData.;
+    //document.getElementById("").textContent=studentData.;
+
+})
+.catch(err=>console.error("Couldn't fetch Student data", err));
+
+})
+
+</script>
+    
+</body>
+</html>

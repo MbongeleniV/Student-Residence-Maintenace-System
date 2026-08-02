@@ -1,0 +1,218 @@
+.navContainer{justify-content: space-between;
+              display: flex;
+               align-items: center;
+               margin-top: -50px;
+              height:170px
+}
+
+.navbar ul{list-style:none;
+          justify-content: center;
+          display: flex;
+        
+          flex-wrap: wrap;
+}
+
+.navbar li{margin:0px}
+
+.navbar a{color:rgb(15, 14, 14);
+          font-family:sans-serif;
+        text-decoration: none;
+        padding:5px;
+        font-size:30px;
+        transition: 0.5s ease;
+        font-size: larger;
+        border: 1px solid;
+        border-radius: 5px;
+           margin-right: 10px;
+}
+.navbar a:hover{color: rgba(233, 240, 233, 0.467);
+
+}
+
+
+.stick{top:-50px;
+      position:sticky;
+      background-color:  rgb(238, 178, 12);
+      border-radius: 10px;
+      z-index: 999;
+      height:110px;
+
+}
+
+.logo img{width:200px;
+        
+}
+
+.logoText h1{
+             font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+             color:rgb(243, 238, 238);
+             filter: drop-shadow(2px 3px 4px black);
+             font-size: 25px;
+}
+.heading{font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+             color:rgb(247, 238, 238);
+             filter: drop-shadow(2px 3px 4px rgba(184, 14, 161, 0.515));
+             font-size: 20px;
+             background-color: rgba(255, 166, 0, 0.666);
+            border-radius: 10px;
+}
+
+           
+
+
+/* code for the hero image*/
+.heroimage img{
+   
+          width:100%;
+          width:1400px;
+          height: 600px;
+          
+          border: 1px solid rgba(29, 27, 27, 0.067);
+          box-shadow: 1px 2px 1px;
+          display: block;
+          margin:auto;
+            width:100%;
+            margin-top:30px;
+              margin-bottom:30px;
+}
+
+@media ( 0px <= width <=785px)  {
+    .heroimage img {max-width: 1400px;
+                   width:100%;
+                   /* width: 360px;*/
+                   height: auto;         
+    }
+}
+
+@media (min-width:786px)  {
+    .heroimage img {max-width: 1400px;
+                   width:100%;
+                   /* width: 360px;*/       
+    }
+}
+.aboutContainer{ display: flex;
+                background-color: rgba(255, 155, 6, 0.74);
+                width: 900px;
+                justify-self: center;
+                margin-top: 50px;
+                width:90%;
+                font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+                color:white
+
+}
+.aboutContainer img{width:70%;
+                    width:130px;
+                    border-radius: 100%;
+                    filter:drop-shadow(1px 2px 4px rgb(105, 107, 114));
+
+}
+#userReportStatus {
+                   background-color: rgba(51, 54, 53, 0.468);
+
+}
+
+
+.parent{ display:grid;
+        gap:10px;
+        grid-template-columns: 1fr 2fr;
+        margin-top:50px;
+        background-color: rgba(207, 196, 182, 0.533);
+
+}
+.card{background-color: rgba(116, 111, 111, 0.693);
+      padding:10px;
+      border-radius: 5px;
+      transition: 0.3s;
+      font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      color:white
+     
+}
+.card:hover{transform:rotateX(13deg);
+
+}
+.card button{background-color:rgb(13, 208, 13);
+             height: 50px;
+             font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+             border: 2px solid green;
+             transition: 0.2s;
+
+}
+
+.card button:hover{border: 2px solid rgb(240, 244, 240);
+                   cursor:pointer
+
+}
+.card button:active{background-color: rgb(241, 214, 12);
+                     border: 2px solid rgb(16, 17, 16);
+
+}
+footer{text-align: center;
+        border:rgb(86, 79, 152) 2px solid;
+        border-radius:12px;
+        padding:7px;
+        margin:40px;
+        background-color:rgba(93, 20, 220, 0.067);
+        font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        position:relative;
+        background-image: linear-gradient(rgba(55, 55, 212, 0.264), rgba(201, 44, 1, 0.051)) ,url("foooterim.webp");
+        /*background-repeat: no-repeat;*/
+        background-size:1500px;
+
+}
+body{background-color: rgba(210, 197, 197, 0.403);
+
+}
+/*beleow is the form code*/
+
+form{justify-self: center;
+     align-items: center;
+   
+     border: 1px solid;
+     padding: 40px;
+     background-color: rgb(76, 74, 74);
+     border-radius: 10px;
+    width:min(300px,50%);
+    position:absolute;
+    margin-top:0px;
+    z-index: 999;
+    
+
+}
+form h1{font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        text-align: center;
+        color:white;
+        text-shadow: 1px 2px 2px black;
+        font-size:min(320px,25px);
+}
+form img{width:300px;
+         margin-bottom: -50px;
+         margin-top: -50px;
+         width:min(300px,100%);
+
+}
+form input,textarea{display: block;
+           border-radius: 5px;
+           width:300px;
+           height:30px;
+           border-top: none;
+           border-left:none;
+           border-right: none;
+           border-bottom: 2px solid;
+           background-color: rgba(255, 166, 0, 0.536);
+           width:min(300px,100%);
+}
+
+form label {font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+}
+form button{width:100%;
+            background-color: orange;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            border-radius: 5px;
+            padding: 10px;
+            font-size: larger;
+
+}
+.loginQuestion {display:block;
+
+}

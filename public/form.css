@@ -47,3 +47,22 @@ form button{width:100%;
 .loginQuestion {display:block;
 
 }
+
+.success {
+    color: rgb(5, 174, 5);
+    background-color: #95eba9;
+    padding: 10px;
+    border-radius: 5px;
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.error {
+    color: rgb(20, 20, 20);
+    font-size: 25px;
+    background-color: #d1110ece;
+    padding: 10px;
+    border-radius: 5px;
+    /*position: absolute;*/
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
